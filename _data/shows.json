@@ -1,6 +1,17 @@
 {
   "shows": [
     {
+      "month": "Dec",
+      "day": "30",
+      "year": "2026",
+      "venue": "Comedy Showcase",
+      "city": "The Green Room · Calle Andrés Julio Aybar 17, Piantini",
+      "details": "Miércoles 30 de diciembre de 2026 · Puertas 7:00 p. m. · Show 9:30 p. m. · Reserva gratis",
+      "ticketUrl": "https://eventfull.do/tickets/COMEDY_SHOWCASE_30_DIC_DD4F13",
+      "soldOut": false,
+      "image": ""
+    },
+    {
       "month": "Jul",
       "details": "Show: 7:00 PM · Promo 3x2 a RD$999 c/u",
       "ticketUrl": "https://ticketmax.org/evento/250184/",
