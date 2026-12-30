@@ -61,5 +61,5 @@ collections:
           - { label: Párrafo 2, name: p2, widget: text }
           - { label: Párrafo 3, name: p3, widget: text }
           - { label: Párrafo 4, name: p4, widget: text }
-          - { label: Párrafo 5, name: p5, widget: text }
-          - { label: Párrafo 6, name: p6, widget: text }
+          - { label: Párrafo 5, name: p5, widget: text, required: false }
+          - { label: Párrafo 6, name: p6, widget: text, required: false }
