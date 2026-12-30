@@ -71,13 +71,17 @@
 .show-print:after{content:'';border-top:3cqw solid}
 .show-print span{flex:none;font:400 var(--size)/1.07 Anton,Impact,sans-serif;letter-spacing:-.015em;overflow-wrap:anywhere;text-transform:uppercase;text-wrap:balance}
 .event .details{min-width:0;overflow-wrap:anywhere}
+#shows .date{display:flex;flex-direction:column;align-items:center;gap:5px;font:400 34px/1 Anton,sans-serif;letter-spacing:0}
+#shows .date span:last-child{font-size:42px}
+@media(max-width:800px){
+#shows .date{font-size:26px}
+#shows .date span:last-child{font-size:32px}
+}
 @media(max-width:600px){
-#shows .event{grid-template-columns:78px minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:8px 16px;align-items:start}
-.event .date{grid-area:1/1;text-align:center}
-.event .art{grid-area:2/1}
-.event .details{grid-area:1/2/4/3}
+#shows .event{grid-template-columns:62px minmax(0,1fr);gap:12px 16px;align-items:start}
+#shows .art{display:none}
 .event .details p{margin:.45em 0 0;line-height:1.45}
-.event .btn{grid-row:4;margin-top:6px;text-align:center}
+.event .btn{grid-column:1/-1;text-align:center}
 }
 </style></head><body id="inicio"><header><div class="wrap"><a href="#inicio"><img src="SRLOGO_NEGRO.png" alt="Starlyn Ramírez"></a><nav aria-label="Principal"><a href="#comedia">Comedia</a><a href="#demi">De mí</a><a href="#radio">Radio</a><a href="#voz">Picoteos</a></nav></div></header><main><div class="hero"><div class="wrap"><div><h1><span>VIENE ALGO</span><span>Y NO ES</span><span>KARIM.</span></h1><p>Starlyn Ramírez · Comediante dominicano.</p><a class="btn" href="#comedia">Próximos shows ↗</a></div><img src="starlyn-publico.svg" fetchpriority="high" alt="Starlyn Ramírez en el escenario junto al público"></div></div><div class="strip">COMEDIA · RADIO · VOZ EN OFF · ENTRETENIMIENTO</div><section id="comedia"><div class="wrap"><div class="eyebrow">01 / Comedia</div><h2>Próximos shows.</h2><div id="shows" class="empty">Pronto, nuevas fechas.</div><p><a href="#suscribete">Entérate primero ↗</a></p><h2 style="margin-top:60px">Especiales.</h2><div class="videos" id="videos"></div><p><a href="https://www.youtube.com/StarlynRamirez">Ver mi canal de YouTube ↗</a></p></div></section><section class="yellow" id="demi"><div class="wrap split"><div class="bio-art"><div class="eyebrow">02 / De mí</div><h2>VIVIENDO DEL CUENTO</h2><div class="bio-fotos"><picture style="grid-column:span 3;--focus:50% 39%"><source type="image/webp" srcset="bio-img/7-360.webp 360w, bio-img/7-540.webp 540w" sizes="(max-width:409px) 44.00vw, (max-width:800px) 180px, (max-width:1273px) 14.08vw, 180px"><img loading="lazy" decoding="async" src="bio-img/7.jpg" alt="Primeras transmisiones de radio"></picture>
 <picture style="grid-column:span 3;--focus:50% 50%"><source type="image/webp" srcset="bio-img/2-360.webp 360w, bio-img/2-534.webp 534w" sizes="(max-width:409px) 44.00vw, (max-width:800px) 180px, (max-width:1273px) 14.08vw, 180px"><img loading="lazy" decoding="async" src="bio-img/2.jpg" alt="Consola y audífonos de radio"></picture>
@@ -93,13 +97,15 @@ const p=el('p');
 t.replace('MARINO RAMÍREZ','Marino Ramírez').replace('3 NOMINACIONES EN LOS PREMIOS SOBERANO COMO COMEDIANTE DE STAND-UP DEL AÑO','3 nominaciones en los Premios Soberano como comediante de stand-up del año').split(/(\*\*[^*]+\*\*)/g).forEach((s,i)=>p.append(i%2?el('strong',s.slice(2,-2)):s));
 return p;
 }));
-}).catch(()=>{});get('shows').then(d=>{const months=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];const today=new Date();today.setHours(0,0,0,0);const events=d.shows.map(s=>({s,date:new Date(+s.year,months.indexOf(s.month.toLowerCase().slice(0,3)),+s.day)})).filter(x=>x.date>=today).sort((a,b)=>a.date-b.date);if(!events.length)return;const box=document.querySelector('#shows');box.className='';box.replaceChildren();for(const {s,date} of events){const row=el('article');row.className='event';const day=el('div',date.toLocaleDateString('es-DO',{day:'numeric',month:'short'}));day.className='date';const art=el('div');art.className='art';art.setAttribute('aria-hidden','true');
+}).catch(()=>{});get('shows').then(d=>{const months=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];const today=new Date();today.setHours(0,0,0,0);const events=d.shows.map(s=>({s,date:new Date(+s.year,months.indexOf(s.month.toLowerCase().slice(0,3)),+s.day)})).filter(x=>x.date>=today).sort((a,b)=>a.date-b.date);if(!events.length)return;const box=document.querySelector('#shows');box.className='';box.replaceChildren();for(const {s,date} of events){const row=el('article');row.className='event';const day=el('time');day.className='date';day.dateTime=[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
+day.setAttribute('aria-label',date.toLocaleDateString('es-DO',{dateStyle:'long'}));
+day.append(el('span',String(date.getDate())),el('span','ENE FEB MAR ABR MAY JUN JUL AGO SEP OCT NOV DIC'.split(' ')[date.getMonth()]));const art=el('div');art.className='art';art.setAttribute('aria-hidden','true');
 const poster=()=>{
 const print=el('div');print.className='show-print';
 const title=el('span',s.venue||'Comedia');print.append(title);art.replaceChildren(print);
-const fit=()=>{if(!art.isConnected)return;let n=24;
+const fit=()=>{if(!art.isConnected||!art.clientWidth)return;let n=24;
 do{title.style.setProperty('--size',n+'cqw');n--}while(n>=5&&(title.scrollHeight>art.clientHeight*.58||title.scrollWidth>title.clientWidth+1))};
-requestAnimationFrame(()=>{fit();document.fonts.ready.then(fit)});
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(art);requestAnimationFrame(()=>{fit();document.fonts.ready.then(fit)});
 };
 if(/^https:\/\//i.test(s.image||'')){const img=el('img');img.alt='';img.onerror=poster;art.append(img);img.src=s.image}else poster();
 const info=el('div');info.className='details';info.append(el('strong',s.venue),el('p',s.city),el('p',s.details));const a=s.soldOut?el('span','Agotado'):link(s.ticketUrl||'','ENTRADAS');a.className='btn';row.append(day,art,info,a);box.append(row)}}).catch(()=>{});document.querySelector('#subscribe').addEventListener('submit',e=>{e.preventDefault();document.querySelector('#status').textContent='La suscripción aún no está disponible. No se ha enviado tu correo.'});</script></body></html>
