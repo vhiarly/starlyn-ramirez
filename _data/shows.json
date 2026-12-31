@@ -1,17 +1,6 @@
 {
   "shows": [
     {
-      "month": "Jan",
-      "day": "27",
-      "year": "2027",
-      "venue": "Lo que la cama sabe y la boca calla | Elaine Féliz",
-      "city": "Velvet Room · Av. Enriquillo 28, Plaza Bloom, Santo Domingo",
-      "details": "Miércoles 27 de enero de 2027 · 8:00 p. m. · RD$1,500",
-      "ticketUrl": "https://ticketmax.org/evento/901822/",
-      "soldOut": false,
-      "image": "https://ticketmax.org/media/La-cama-sabe-Enero-2027-Velvet-1-1.jpg.webp"
-    },
-    {
       "month": "Dec",
       "day": "30",
       "year": "2026",
